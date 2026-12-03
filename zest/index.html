@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF6B8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Zest (demo)</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="demo-banner">Demo: your recipes stay in this browser</div>
+<header class="top"><a href="#/recipes" class="brand"><span class="lemon" aria-hidden="true"></span>Zest</a><span id="status" role="status"></span></header>
+<main id="app"></main>
+<nav class="tabs" id="tabs" aria-label="Main">
+  <a href="#/recipes" data-tab="recipes"><i data-icon="book-open"></i>Recipes</a>
+  <a href="#/freezer" data-tab="freezer"><i data-icon="snowflake"></i>Freezer</a>
+  <button type="button" class="addbtn" data-act="addsheet" aria-label="Add a recipe"><i data-icon="plus"></i></button>
+  <a href="#/plan" data-tab="plan"><i data-icon="calendar-days"></i>Plan</a>
+  <a href="#/list" data-tab="list"><i data-icon="shopping-basket"></i>List</a>
+</nav>
+<div id="modal" hidden></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script src="icons.js"></script>
+<script src="logic.js"></script>
+<script src="demo-data.js"></script>
+<script src="store.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

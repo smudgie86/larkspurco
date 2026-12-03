@@ -1,0 +1,11 @@
+{
+  "name": "Zest",
+  "short_name": "Zest",
+  "description": "Recipes, freezer and shopping list",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFDF0",
+  "theme_color": "#FFF6B8",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
