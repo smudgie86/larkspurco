@@ -38,41 +38,51 @@ a{color:var(--clay-deep)}
 <main>
 <p class="brand">Larkspur &amp; Co</p>
 <h1>Daily Notepad answers</h1>
-<p class="lead">Stuck, or just want to check? Type the day number, or the four-character code printed at the foot of the page, and the answers for that day appear below.</p>
+<p class="lead">Stuck, or just want to check? Type the day number, or the four-character code printed at the foot of the page, and the answers appear below. For the weekly pages, type the code, or W and the week number, such as W12.</p>
 <form id="f" autocomplete="off">
 <label for="q">Day number or code</label>
-<input id="q" name="q" inputmode="text" maxlength="4" placeholder="e.g. 42 or K7P2" aria-describedby="h">
+<input id="q" name="q" inputmode="text" maxlength="8" placeholder="e.g. 42 or K7P2" aria-describedby="h">
 <button type="submit">Show answers</button>
 </form>
-<p class="hint" id="h">The code sits in the bottom corner of each page, after the word Code. Day numbers run from 1 to 365.</p>
+<p class="hint" id="h">The code sits in the bottom corner of each page, after the word Code. Day numbers run from 1 to 365, weeks from W1 to W52.</p>
 <p id="msg" role="status" aria-live="polite"></p>
 <section id="out" aria-live="polite"></section>
 <footer>The Daily Notepad is a small printable project from Larkspur &amp; Co. No cookies, no sign-up, nothing is stored about you.</footer>
 </main>
 <script>
-const CODES = {"ZB77":1,"QHHE":2,"PHFP":3,"3EDY":4,"5V4F":5,"XP79":6,"93PD":7,"FFRM":8,"ZJE5":9,"BKM2":10,"5FUP":11,"BUNQ":12,"GTG5":13,"9S8E":14,"PJEP":15,"TK9A":16,"NW83":17,"CZAG":18,"2DYE":19,"JS4V":20,"4UJZ":21,"PM89":22,"A8PF":23,"9KBC":24,"8D2F":25,"9SYH":26,"KESM":27,"NQZ8":28,"QNCX":29,"U2JW":30,"5HKV":31,"JW8F":32,"VANV":33,"SEZ6":34,"3FBD":35,"G54E":36,"FGFK":37,"5PCN":38,"5HJN":39,"Y5HQ":40,"RT8B":41,"KBER":42,"N5W2":43,"DARF":44,"UDFM":45,"2FQB":46,"FHV4":47,"UGWX":48,"XDVF":49,"FHJX":50,"9D7B":51,"VP6N":52,"ZRU6":53,"VDNW":54,"SC5Q":55,"4JZ7":56,"JGAD":57,"MMBX":58,"XMUT":59,"HE6S":60,"ZMSQ":61,"P79S":62,"SC6B":63,"H73C":64,"58QM":65,"5JD5":66,"C8R7":67,"PWBH":68,"68V3":69,"QYA3":70,"ZT5B":71,"VJWG":72,"2RFR":73,"4UQP":74,"WUCA":75,"4JUJ":76,"X9CT":77,"VZQG":78,"CYXS":79,"PMR9":80,"AW76":81,"FM5V":82,"NPXA":83,"38S7":84,"856P":85,"XMBW":86,"EJ42":87,"D76D":88,"HXHZ":89,"SC9P":90,"EE9V":91,"AD6D":92,"K5PG":93,"A4AH":94,"34TT":95,"U4SH":96,"7WPC":97,"8NHE":98,"KV94":99,"YAJX":100,"DAWV":101,"UQD3":102,"9BF3":103,"CXWY":104,"G53Q":105,"PFQ9":106,"FD8H":107,"NBRF":108,"6QKU":109,"NHF4":110,"KDPR":111,"FFKB":112,"XEWK":113,"PVHE":114,"U7GY":115,"Z2W5":116,"9EFB":117,"BRB7":118,"DX9V":119,"A4MX":120,"TP5T":121,"F7Q6":122,"A846":123,"HBRS":124,"GN3Z":125,"DZUB":126,"6YX7":127,"JVJJ":128,"M8YW":129,"GNJR":130,"XPZ8":131,"DRYQ":132,"EACE":133,"73BD":134,"7V4J":135,"UUS9":136,"YSYG":137,"NQYA":138,"YFKZ":139,"XRGQ":140,"EMR5":141,"YQNW":142,"C725":143,"VY5G":144,"8V48":145,"T6SD":146,"4VSD":147,"VVK9":148,"AWH8":149,"6ASU":150,"SZEK":151,"FX9K":152,"A4F5":153,"W69Z":154,"M2FN":155,"N826":156,"4YER":157,"AKQQ":158,"38MR":159,"QUK9":160,"MM7N":161,"VFD3":162,"6T4R":163,"RXAY":164,"Z7KY":165,"SMMN":166,"TXB7":167,"QWS4":168,"S4MD":169,"66TG":170,"6GD4":171,"Y8RM":172,"ARE8":173,"B4YC":174,"8YAH":175,"WZ7B":176,"EFPT":177,"GJ4U":178,"MPP7":179,"SCTG":180,"V7MK":181,"B67U":182,"NTRR":183,"M4CP":184,"39EH":185,"5X32":186,"US3G":187,"PR69":188,"799U":189,"S9JH":190,"JB6R":191,"QGKU":192,"DD6V":193,"57DG":194,"P454":195,"BV7B":196,"23YG":197,"JRQH":198,"K855":199,"SPJH":200,"2CCR":201,"WWKC":202,"BJG2":203,"ACMP":204,"M79E":205,"Z88A":206,"JU65":207,"K9ED":208,"4UGK":209,"42DD":210,"FGCB":211,"ATBF":212,"CC8J":213,"U7NP":214,"ZXZE":215,"7NE6":216,"64MT":217,"Q2WW":218,"D6N5":219,"95DD":220,"P2B2":221,"RM64":222,"KRVH":223,"MUWU":224,"WD9Z":225,"GVP8":226,"5ZJH":227,"R3P6":228,"XZKD":229,"3VG9":230,"YJUH":231,"6JVD":232,"9T9J":233,"47H2":234,"SDTF":235,"VT6Z":236,"QR9F":237,"DDGF":238,"7RM6":239,"QDHS":240,"352Z":241,"HA9J":242,"P574":243,"VQFX":244,"NAKZ":245,"Z2CP":246,"5PY8":247,"NHJN":248,"9AM8":249,"D947":250,"X889":251,"PWPT":252,"ZY8U":253,"VKFB":254,"GEV8":255,"WDMU":256,"H6VR":257,"SZH4":258,"7TFP":259,"6KGD":260,"KUHT":261,"UTF3":262,"JFG9":263,"HM2H":264,"EACY":265,"4QB4":266,"5MPC":267,"CVBR":268,"QH8Z":269,"GPHU":270,"PC4T":271,"9YBH":272,"JKE5":273,"ERRK":274,"S5KV":275,"HAXT":276,"6AFC":277,"UZV4":278,"4JUQ":279,"QUSP":280,"BDF7":281,"H2KS":282,"GU6J":283,"Z8YA":284,"PMG2":285,"35YY":286,"4YS7":287,"UCHE":288,"AN39":289,"TBEB":290,"ZEV6":291,"R2NX":292,"DSVX":293,"RMFV":294,"GY2S":295,"TBP7":296,"KZHU":297,"79AY":298,"GDT4":299,"554N":300,"VWEM":301,"JM9H":302,"DZHE":303,"AHY9":304,"MAKT":305,"7XT4":306,"5URD":307,"9VTB":308,"ERZ6":309,"K5DE":310,"GS9S":311,"KMXC":312,"8X7M":313,"MXS8":314,"ZUPH":315,"S5C7":316,"THJK":317,"AMTD":318,"M8HM":319,"3F5X":320,"M95Z":321,"BJRB":322,"PUWN":323,"BUKZ":324,"MFB9":325,"UMP3":326,"DE93":327,"DAEA":328,"NJBH":329,"VGAX":330,"Z4GN":331,"MDVX":332,"U88T":333,"35A3":334,"DFXP":335,"5P52":336,"Z76M":337,"Q4PM":338,"EMXU":339,"2VX2":340,"3WYM":341,"TJXX":342,"DYTY":343,"HHZY":344,"PSZR":345,"2J9G":346,"TBJE":347,"E7U8":348,"7KP7":349,"FW8H":350,"9B42":351,"86MG":352,"7BM2":353,"HFN3":354,"NZBZ":355,"3SM8":356,"AMUU":357,"5V4K":358,"MB4M":359,"RR3S":360,"NNC4":361,"8GAB":362,"UB9R":363,"GKWF":364,"VCYV":365};
+const CODES = {"ZB77":1,"QHHE":2,"PHFP":3,"3EDY":4,"5V4F":5,"XP79":6,"93PD":7,"FFRM":8,"ZJE5":9,"BKM2":10,"5FUP":11,"BUNQ":12,"GTG5":13,"9S8E":14,"PJEP":15,"TK9A":16,"NW83":17,"CZAG":18,"2DYE":19,"JS4V":20,"4UJZ":21,"PM89":22,"A8PF":23,"9KBC":24,"8D2F":25,"9SYH":26,"KESM":27,"NQZ8":28,"QNCX":29,"U2JW":30,"5HKV":31,"JW8F":32,"VANV":33,"SEZ6":34,"3FBD":35,"G54E":36,"FGFK":37,"5PCN":38,"5HJN":39,"Y5HQ":40,"RT8B":41,"KBER":42,"N5W2":43,"DARF":44,"UDFM":45,"2FQB":46,"FHV4":47,"UGWX":48,"XDVF":49,"FHJX":50,"9D7B":51,"VP6N":52,"ZRU6":53,"VDNW":54,"SC5Q":55,"4JZ7":56,"JGAD":57,"MMBX":58,"XMUT":59,"HE6S":60,"ZMSQ":61,"P79S":62,"SC6B":63,"H73C":64,"58QM":65,"5JD5":66,"C8R7":67,"PWBH":68,"68V3":69,"QYA3":70,"ZT5B":71,"VJWG":72,"2RFR":73,"4UQP":74,"WUCA":75,"4JUJ":76,"X9CT":77,"VZQG":78,"CYXS":79,"PMR9":80,"AW76":81,"FM5V":82,"NPXA":83,"38S7":84,"856P":85,"XMBW":86,"EJ42":87,"D76D":88,"HXHZ":89,"SC9P":90,"EE9V":91,"AD6D":92,"K5PG":93,"A4AH":94,"34TT":95,"U4SH":96,"7WPC":97,"8NHE":98,"KV94":99,"YAJX":100,"DAWV":101,"UQD3":102,"9BF3":103,"CXWY":104,"G53Q":105,"PFQ9":106,"FD8H":107,"NBRF":108,"6QKU":109,"NHF4":110,"KDPR":111,"FFKB":112,"XEWK":113,"PVHE":114,"U7GY":115,"Z2W5":116,"9EFB":117,"BRB7":118,"DX9V":119,"A4MX":120,"TP5T":121,"F7Q6":122,"A846":123,"HBRS":124,"GN3Z":125,"DZUB":126,"6YX7":127,"JVJJ":128,"M8YW":129,"GNJR":130,"XPZ8":131,"DRYQ":132,"EACE":133,"73BD":134,"7V4J":135,"UUS9":136,"YSYG":137,"NQYA":138,"YFKZ":139,"XRGQ":140,"EMR5":141,"YQNW":142,"C725":143,"VY5G":144,"8V48":145,"T6SD":146,"4VSD":147,"VVK9":148,"AWH8":149,"6ASU":150,"SZEK":151,"FX9K":152,"A4F5":153,"W69Z":154,"M2FN":155,"N826":156,"4YER":157,"AKQQ":158,"38MR":159,"QUK9":160,"MM7N":161,"VFD3":162,"6T4R":163,"RXAY":164,"Z7KY":165,"SMMN":166,"TXB7":167,"QWS4":168,"S4MD":169,"66TG":170,"6GD4":171,"Y8RM":172,"ARE8":173,"B4YC":174,"8YAH":175,"WZ7B":176,"EFPT":177,"GJ4U":178,"MPP7":179,"SCTG":180,"V7MK":181,"B67U":182,"NTRR":183,"M4CP":184,"39EH":185,"5X32":186,"US3G":187,"PR69":188,"799U":189,"S9JH":190,"JB6R":191,"QGKU":192,"DD6V":193,"57DG":194,"P454":195,"BV7B":196,"23YG":197,"JRQH":198,"K855":199,"SPJH":200,"2CCR":201,"WWKC":202,"BJG2":203,"ACMP":204,"M79E":205,"Z88A":206,"JU65":207,"K9ED":208,"4UGK":209,"42DD":210,"FGCB":211,"ATBF":212,"CC8J":213,"U7NP":214,"ZXZE":215,"7NE6":216,"64MT":217,"Q2WW":218,"D6N5":219,"95DD":220,"P2B2":221,"RM64":222,"KRVH":223,"MUWU":224,"WD9Z":225,"GVP8":226,"5ZJH":227,"R3P6":228,"XZKD":229,"3VG9":230,"YJUH":231,"6JVD":232,"9T9J":233,"47H2":234,"SDTF":235,"VT6Z":236,"QR9F":237,"DDGF":238,"7RM6":239,"QDHS":240,"352Z":241,"HA9J":242,"P574":243,"VQFX":244,"NAKZ":245,"Z2CP":246,"5PY8":247,"NHJN":248,"9AM8":249,"D947":250,"X889":251,"PWPT":252,"ZY8U":253,"VKFB":254,"GEV8":255,"WDMU":256,"H6VR":257,"SZH4":258,"7TFP":259,"6KGD":260,"KUHT":261,"UTF3":262,"JFG9":263,"HM2H":264,"EACY":265,"4QB4":266,"5MPC":267,"CVBR":268,"QH8Z":269,"GPHU":270,"PC4T":271,"9YBH":272,"JKE5":273,"ERRK":274,"S5KV":275,"HAXT":276,"6AFC":277,"UZV4":278,"4JUQ":279,"QUSP":280,"BDF7":281,"H2KS":282,"GU6J":283,"Z8YA":284,"PMG2":285,"35YY":286,"4YS7":287,"UCHE":288,"AN39":289,"TBEB":290,"ZEV6":291,"R2NX":292,"DSVX":293,"RMFV":294,"GY2S":295,"TBP7":296,"KZHU":297,"79AY":298,"GDT4":299,"554N":300,"VWEM":301,"JM9H":302,"DZHE":303,"AHY9":304,"MAKT":305,"7XT4":306,"5URD":307,"9VTB":308,"ERZ6":309,"K5DE":310,"GS9S":311,"KMXC":312,"8X7M":313,"MXS8":314,"ZUPH":315,"S5C7":316,"THJK":317,"AMTD":318,"M8HM":319,"3F5X":320,"M95Z":321,"BJRB":322,"PUWN":323,"BUKZ":324,"MFB9":325,"UMP3":326,"DE93":327,"DAEA":328,"NJBH":329,"VGAX":330,"Z4GN":331,"MDVX":332,"U88T":333,"35A3":334,"DFXP":335,"5P52":336,"Z76M":337,"Q4PM":338,"EMXU":339,"2VX2":340,"3WYM":341,"TJXX":342,"DYTY":343,"HHZY":344,"PSZR":345,"2J9G":346,"TBJE":347,"E7U8":348,"7KP7":349,"FW8H":350,"9B42":351,"86MG":352,"7BM2":353,"HFN3":354,"NZBZ":355,"3SM8":356,"AMUU":357,"5V4K":358,"MB4M":359,"RR3S":360,"NNC4":361,"8GAB":362,"UB9R":363,"GKWF":364,"VCYV":365,"K5GB":"w1","MTQ5":"w2","B3RZ":"w3","P45H":"w4","EHTP":"w5","X5PM":"w6","5UBD":"w7","YVBJ":"w8","FQDX":"w9","BWJE":"w10","RPYJ":"w11","Z86T":"w12","KF8J":"w13","ACG6":"w14","XGJ5":"w15","FUUT":"w16","RE2U":"w17","PR8Y":"w18","4QPS":"w19","XGRS":"w20","DKJJ":"w21","HE5X":"w22","BWZN":"w23","PWP7":"w24","SZDH":"w25","ZDCQ":"w26","ZTWE":"w27","B25E":"w28","APCQ":"w29","KWRA":"w30","6888":"w31","B2F2":"w32","5D23":"w33","6UMT":"w34","X8MF":"w35","M9AF":"w36","BMHU":"w37","JQJR":"w38","2WDK":"w39","85DJ":"w40","PSDM":"w41","S7S9":"w42","7CYS":"w43","7XYE":"w44","QE2Y":"w45","SDFF":"w46","MFJC":"w47","YK27":"w48","MCV8":"w49","ERFC":"w50","JNQB":"w51","6H6K":"w52"};
 const q = document.getElementById("q"), msg = document.getElementById("msg"), out = document.getElementById("out");
 let day = 0;
 function pad(n){return String(n).padStart(3,"0")}
 function show(n){
+  const wk = typeof n === "string";
+  const num = wk ? parseInt(n.slice(1), 10) : n;
   day = n; msg.textContent = "";
   out.innerHTML = "";
   const img = new Image();
-  img.alt = "Answers for day " + n + " of the Daily Notepad";
-  img.src = "a/" + pad(n) + ".webp";
+  img.alt = wk ? "Answers for week " + num + " of the weekly puzzle pages" : "Answers for day " + num + " of the Daily Notepad";
+  img.src = "a/" + (wk ? "w" + String(num).padStart(2, "0") : pad(num)) + ".webp";
   img.onerror = () => { msg.textContent = "That page would not load. Please try again in a moment."; };
   out.appendChild(img);
   const nav = document.createElement("div"); nav.className = "nav";
-  const prev = document.createElement("button"); prev.className = "quiet"; prev.textContent = "Previous day"; prev.disabled = n <= 1;
-  const next = document.createElement("button"); next.className = "quiet"; next.textContent = "Next day"; next.disabled = n >= 365;
-  prev.onclick = () => go(n - 1); next.onclick = () => go(n + 1);
+  const lim = wk ? 52 : 365, what = wk ? "week" : "day";
+  const mk = v => wk ? "w" + v : v;
+  const prev = document.createElement("button"); prev.className = "quiet"; prev.textContent = "Previous " + what; prev.disabled = num <= 1;
+  const next = document.createElement("button"); next.className = "quiet"; next.textContent = "Next " + what; next.disabled = num >= lim;
+  prev.onclick = () => go(mk(num - 1)); next.onclick = () => go(mk(num + 1));
   nav.append(prev, next); out.appendChild(nav);
-  history.replaceState(null, "", "#" + n);
+  history.replaceState(null, "", "#" + (wk ? "w" + num : num));
 }
-function go(n){ q.value = String(n); show(n); out.scrollIntoView({behavior:"smooth", block:"start"}); }
+function go(n){ q.value = String(n).toUpperCase(); show(n); out.scrollIntoView({behavior:"smooth", block:"start"}); }
 function lookup(raw){
   const t = raw.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
   if (!t) { msg.textContent = "Type a day number or a code first."; out.innerHTML = ""; return; }
+  const wm = /^W(?:EEK)?([0-9]{1,2})$/.exec(t);
+  if (wm && !(t in CODES)) {
+    const w = parseInt(wm[1], 10);
+    if (w >= 1 && w <= 52) return show("w" + w);
+    msg.textContent = "The weekly pages are numbered 1 to 52."; out.innerHTML = ""; return;
+  }
   if (/^[0-9]+$/.test(t) && !(t in CODES)) {
     const n = parseInt(t, 10);
     if (n >= 1 && n <= 365) return show(n);
@@ -84,6 +94,7 @@ function lookup(raw){
 document.getElementById("f").addEventListener("submit", e => { e.preventDefault(); lookup(q.value); });
 const h = location.hash.replace("#", "");
 if (/^[0-9]{1,3}$/.test(h) && +h >= 1 && +h <= 365) { q.value = h; show(+h); }
+else if (/^w[0-9]{1,2}$/.test(h) && +h.slice(1) >= 1 && +h.slice(1) <= 52) { q.value = h.toUpperCase(); show(h); }
 </script>
 </body>
 </html>
