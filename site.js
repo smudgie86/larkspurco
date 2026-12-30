@@ -45,20 +45,47 @@ if (row) {
     if (b) row.scrollBy({ left: b.dataset.go * row.clientWidth * .7, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
   });
 }
-// After a download starts: ask once a visit about email, TikTok and tips. Some browsers block storage, so that can fail quietly.
-const box = document.querySelector('#thanks');
+// The box: tip first (Ko-fi's own form), then the download, then the emails. It opens on the first download of a
+// visit and from any tip link. Some browsers block storage, so that can fail quietly.
+const box = document.querySelector('#box');
 if (box) {
   const get = (s, k) => { try { return window[s].getItem(k); } catch { return null; } };
   const put = (s, k) => { try { window[s].setItem(k, '1'); } catch {} };
-  const form = box.querySelector('form'), said = box.querySelector('.said');
-  let shown = false;
-  document.querySelectorAll('a[download]').forEach(a => a.addEventListener('click', () => {
-    if (shown || get('sessionStorage', 'asked')) return;
-    shown = true; put('sessionStorage', 'asked');
-    form.hidden = !!get('localStorage', 'joined');
-    setTimeout(() => box.showModal(), 900);
+  const $ = s => box.querySelector(s), ask = $('.ask'), after = $('.after'), kofi = $('.kofi'), go = $('#go'), form = $('form'), said = $('.said');
+  let asked = false, tipping = false;
+  const plain = e => !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey);
+  const open = link => {
+    const f = document.createElement('iframe');
+    f.src = 'https://ko-fi.com/larkspurco/?hidefeed=true&widget=true&embed=true&preview=true';
+    f.title = 'Leave a tip through Ko-fi'; f.allow = 'payment';
+    kofi.replaceChildren(f);
+    tipping = false; ask.hidden = false; after.hidden = true; box.classList.add('wide');
+    box.setAttribute('aria-labelledby', 'ask-h');
+    go.hidden = !link; go.textContent = 'Download without a tip';
+    if (link) go.href = link.href;
+    box.showModal(); box.scrollTop = 0;
+  };
+  document.querySelectorAll('a[download]:not(#go)').forEach(a => a.addEventListener('click', e => {
+    if (asked || get('sessionStorage', 'asked') || !plain(e)) return;
+    e.preventDefault(); open(a);
   }));
-  box.addEventListener('click', e => { if (e.target === box || e.target.closest('.shut')) box.close(); });
+  document.querySelectorAll('a[href="https://ko-fi.com/larkspurco"]').forEach(a => {
+    if (!box.contains(a)) a.addEventListener('click', e => { if (plain(e)) { e.preventDefault(); open(); } });
+  });
+  // Clicking into the Ko-fi form means they might be tipping, so the button changes and the form stays put.
+  addEventListener('blur', () => setTimeout(() => {
+    if (document.activeElement === kofi.firstChild) { tipping = true; go.textContent = 'Download it now'; }
+  }));
+  go.addEventListener('click', () => {
+    asked = true; put('sessionStorage', 'asked');
+    setTimeout(() => {  // after the browser has taken the link
+      ask.hidden = true; after.hidden = false; form.hidden = !!get('localStorage', 'joined');
+      if (!tipping) { kofi.replaceChildren(); box.classList.remove('wide'); }
+      box.setAttribute('aria-labelledby', 'after-h'); box.scrollTop = 0; $('#after-h').focus();
+    }, 300);
+  });
+  box.addEventListener('click', e => { if ((e.target === box && !tipping) || e.target.closest('.shut,.x')) box.close(); });
+  box.addEventListener('close', () => { if (!box.open) kofi.replaceChildren(); });
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const b = form.querySelector('button');
@@ -68,7 +95,6 @@ if (box) {
       if (r.success) {
         put('localStorage', 'joined'); form.hidden = true;
         said.textContent = 'Nearly there. Check your inbox and click the link to confirm. If it isn’t there, have a look in junk.';
-        box.querySelector('.shut').textContent = 'Close';
       } else said.textContent = 'That email address doesn’t look right. Could you check it?';
     } catch { said.textContent = 'That didn’t go through. Give it another go in a minute.'; }
     b.disabled = false;
