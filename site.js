@@ -45,8 +45,8 @@ if (row) {
     if (b) row.scrollBy({ left: b.dataset.go * row.clientWidth * .7, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
   });
 }
-// The box: tip first (Ko-fi's own form), then the download, then the emails. It opens on the first download of a
-// visit and from any tip link. Some browsers block storage, so that can fail quietly.
+// The box: tip first (Ko-fi's own form), then the download, then the emails. It opens on every download and
+// from any tip link. The emails part shows once a visit. Some browsers block storage, so that can fail quietly.
 const box = document.querySelector('#box');
 if (box) {
   const get = (s, k) => { try { return window[s].getItem(k); } catch { return null; } };
@@ -66,7 +66,7 @@ if (box) {
     box.showModal(); box.scrollTop = 0;
   };
   document.querySelectorAll('a[download]:not(#go)').forEach(a => a.addEventListener('click', e => {
-    if (asked || get('sessionStorage', 'asked') || !plain(e)) return;
+    if (!plain(e)) return;
     e.preventDefault(); open(a);
   }));
   document.querySelectorAll('a[href="https://ko-fi.com/larkspurco"]').forEach(a => {
@@ -77,8 +77,10 @@ if (box) {
     if (document.activeElement === kofi.firstChild) { tipping = true; go.textContent = 'Download it now'; }
   }));
   go.addEventListener('click', () => {
+    const seen = asked || get('sessionStorage', 'asked');
     asked = true; put('sessionStorage', 'asked');
     setTimeout(() => {  // after the browser has taken the link
+      if (seen && !tipping) return box.close();
       ask.hidden = true; after.hidden = false; form.hidden = !!get('localStorage', 'joined');
       if (!tipping) { kofi.replaceChildren(); box.classList.remove('wide'); }
       box.setAttribute('aria-labelledby', 'after-h'); box.scrollTop = 0; $('#after-h').focus();
